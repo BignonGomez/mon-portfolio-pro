@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPOKAN Gomez | Motion Designer & Video Editor</title>
+    
+    <style>
+        /* --- 1. VARIABLES & RESET --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-card: #111111;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --accent: #00e5ff; /* Bleu électrique cinématique */
+            --accent-hover: #00b3cc;
+            --transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --border-radius: 8px;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- 2. TYPOGRAPHIE & UTILITAIRES --- */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .subtitle {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-padding {
+            padding: 6rem 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- 3. BOUTONS & ANIMATIONS --- */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--bg-dark);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.4), inset 0 0 10px rgba(0, 229, 255, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-up {
+            animation: fadeInUp 1s ease forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* --- 4. NAVIGATION --- */
+        header.nav-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: none; /* Mobile hidden by default */
+        }
+
+        /* --- 5. HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            background: radial-gradient(circle at center, #1a1a24 0%, var(--bg-dark) 70%);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--bg-dark), transparent);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-inline: auto;
+        }
+
+        /* --- 6. EXPERTISE --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .expertise-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .expertise-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 229, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .expertise-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .expertise-card p {
+            color: var(--text-muted);
+        }
+
+        /* --- 7. SHOWREEL --- */
+        .showreel-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* Ratio 16:9 */
+            background: #111;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .showreel-container iframe,
+        .showreel-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .showreel-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #050505, #1a1a24);
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* --- 8. PROJETS --- */
+        .project-card {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: #1a1a1a;
+            cursor: pointer;
+            group: project;
+        }
+
+        .project-image-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom right, #222, #111);
+            transition: transform var(--transition);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image-placeholder {
+            transform: scale(1.05);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-category {
+            color: var(--accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- 9. METHODOLOGIE --- */
+        .methodology-list {
+            margin-top: 3rem;
+            border-left: 2px solid rgba(255,255,255,0.1);
+            padding-left: 2rem;
+        }
+
+        .methodology-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .methodology-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            top: 0;
+            width: 1rem;
+            height: 1rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .methodology-item:hover::before {
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .methodology-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .methodology-item p {
+            color: var(--text-muted);
+        }
+
+        /* --- 10. CONTACT & FOOTER --- */
+        .contact-wrapper {
+            background: var(--bg-card);
+            padding: 4rem 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer {
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* --- 11. MEDIA QUERIES (DESKTOP) --- */
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+                gap: 2rem;
+            }
+            .nav-links a {
+                font-size: 0.875rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                transition: color 0.3s;
+            }
+            .nav-links a:hover {
+                color: var(--accent);
+            }
+            
+            .hero h1 { font-size: 5rem; }
+            .hero p { font-size: 1.5rem; }
+            
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+            
+            .section-padding { padding: 8rem 5%; }
+            .methodology-list { max-width: 800px; margin-inline: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="nav-header">
+        <a href="#" class="logo">KPOKAN<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#expertise">Expertise</a></li>
+            <li><a href="#showreel">Showreel</a></li>
+            <li><a href="#projects">Projets</a></li>
+            <li><a href="#methodology">Méthode</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content animate-up">
+            <span class="subtitle">Motion Designer & Video Editor</span>
+            <h1>L'Art du <br>Rythme Visuel</h1>
+            <p>Conception d'expériences visuelles percutantes. Du motion design avancé au documentaire cinématographique, je donne vie à vos idées avec une précision chirurgicale.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#showreel" class="btn btn-primary">Voir le Showreel</a>
+                <a href="#contact" class="btn btn-outline">Démarrer un projet</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise" class="section-padding container">
+        <div class="animate-up">
+            <span class="subtitle">Ce que je fais</span>
+            <h2>Mon Expertise</h2>
+        </div>
+        <div class="grid-3">
+            <div class="expertise-card animate-up delay-1">
+                <h3>Motion Design Avancé</h3>
+                <p>Animations 2D/3D complexes, typographie cinétique et habillage visuel pour des marques exigeantes. Une attention absolue portée aux courbes d'animation et à la fluidité.</p>
+            </div>
+            <div class="expertise-card animate-up delay-2">
+                <h3>Video Ads Performance</h3>
+                <p>Montage dynamique orienté conversion pour les réseaux sociaux. Maîtrise du hook visuel, du sound design impactant et des formats adaptés à l'acquisition (UGC, Brand Ads).</p>
+            </div>
+            <div class="expertise-card animate-up delay-3">
+                <h3>Documentaire Cinématographique</h3>
+                <p>Narration visuelle profonde, étalonnage (color grading) avancé et mixage audio immersif. Structurer des heures de rushs pour raconter une histoire captivante.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="showreel" class="section-padding container">
+        <div class="animate-up text-center" style="text-align: center;">
+            <span class="subtitle">Portfolio 2026</span>
+            <h2>Showreel</h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Un condensé de mes meilleures réalisations de l'année. Allumez le son, passez en plein écran.</p>
+        </div>
+        <div class="showreel-container animate-up delay-1">
+            <div class="showreel-placeholder">
+                [ Placeholder Iframe YouTube / Vimeo ]
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section-padding container">
+        <div class="animate-up">
+            <span class="subtitle">Cas d'étude</span>
+            <h2>Projets Récents</h2>
+        </div>
+        <div class="grid-3">
+            <div class="project-card animate-up delay-1">
+                <div class="project-image-placeholder"></div>
+                <div class="project-overlay">
+                    <span class="project-category">Motion Design / Tech</span>
+                    <h3>Lancement Produit Cyber</h3>
+                </div>
+            </div>
+            <div class="project-card animate-up delay-2">
+                <div class="project-image-placeholder"></div>
+                <div class="project-overlay">
+                    <span class="project-category">Video Ads / E-commerce</span>
+                    <h3>Campagne Black Friday</h3>
+                </div>
+            </div>
+            <div class="project-card animate-up delay-3">
+                <div class="project-image-placeholder"></div>
+                <div class="project-overlay">
+                    <span class="project-category">Documentaire / Sport</span>
+                    <h3>Au-delà des Limites</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="methodology" class="section-padding container">
+        <div class="animate-up text-center" style="text-align: center;">
+            <span class="subtitle">Le Processus</span>
+            <h2>Méthodologie Agence</h2>
+        </div>
+        <div class="methodology-list animate-up delay-1">
+            <div class="methodology-item">
+                <h3>1. Brief & Direction Artistique</h3>
+                <p>Analyse de vos objectifs, définition de la cible et création d'un moodboard/storyboard pour valider l'esthétique et la narration avant toute production.</p>
+            </div>
+            <div class="methodology-item">
+                <h3>2. Production & Animation</h3>
+                <p>Montage des rushs ou création des assets graphiques. Mise en place du rythme, des transitions et des courbes d'animation pour un rendu fluide et professionnel.</p>
+            </div>
+            <div class="methodology-item">
+                <h3>3. Sound Design & Color Grading</h3>
+                <p>L'image fait 50% du travail, le son fait le reste. Mixage audio, effets sonores immersifs et étalonnage colorimétrique pour une finition purement cinématographique.</p>
+            </div>
+            <div class="methodology-item">
+                <h3>4. Livraison Multi-formats</h3>
+                <p>Exportation optimisée (4K, 1080p) et déclinaisons aux formats réseaux sociaux (9:16, 4:5, 1:1) prêts à être diffusés.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding container">
+        <div class="contact-wrapper animate-up">
+            <span class="subtitle">Discutons de votre vision</span>
+            <h2 style="margin-bottom: 2rem;">Prêt à collaborer ?</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; max-width: 500px; margin-inline: auto;">
+                Que ce soit pour une publicité percutante, un motion design explicatif ou un documentaire, je suis disponible pour vos projets ambitieux.
+            </p>
+            <a href="mailto:contact@exemple.com" class="btn btn-primary">Me contacter par email</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 KPOKAN Gomez. Tous droits réservés. | Motion Designer & Video Editor.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
